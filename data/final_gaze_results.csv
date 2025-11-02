@@ -1,0 +1,10 @@
+Dot Number,X,Y,Quadrant,Fixation Duration,Dot Duration,Fixation Proportion,Avg Gaze Velocity,Gaze Quadrants Visited
+1,246,106,top_left,0.4,3,0.13,0.853,"top_right,top_right,bottom_left,center,center,center,bottom_left,top_left,top_left,center,center,top_right,top_right"
+2,715,69,top_right,1.2,3,0.4,0.542,"top_right,top_right,top_right,top_right,top_right,top_right,center,center,center,center,center,bottom_left,bottom_right"
+3,1207,126,top_right,0,3,0.0,0.486,"bottom_right,bottom_right,center,center,center,top_left,top_left,top_left,center,center,bottom_right,bottom_right,bottom_right"
+4,204,344,top_left,0,3,0.0,0.475,"center,center,bottom_right,center,center,bottom_left,bottom_left,bottom_left,bottom_left,center,center,center,center,center"
+5,725,406,bottom_right,0,3,0.0,0.46,"center,center,center,center,center,bottom_left,top_left,bottom_left,center,top_left,top_left,top_left,top_left"
+6,1187,398,bottom_right,0,3,0.0,0.453,"center,bottom_left,center,center,bottom_left,center,center,center,center,center,top_right,top_right,center"
+7,218,679,bottom_left,0.2,3,0.07,0.58,"bottom_right,center,center,center,center,center,center,center,center,bottom_left,center,center,bottom_right"
+8,739,691,bottom_right,1.5999999999999999,3,0.53,0.482,"bottom_left,center,bottom_right,bottom_right,bottom_right,bottom_right,bottom_right,bottom_right,bottom_right,bottom_right,center,center"
+9,1204,615,bottom_right,0,3,0.0,0.482,"center,center,center,center,center,center,center,center,center,center,center,top_right,top_right"

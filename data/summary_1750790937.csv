@@ -1,0 +1,2 @@
+total_points,avg_fixation_duration,avg_saccadic_velocity,sot_csv,fixations_csv,graph_png
+3,0.5775656700134277,480.1988038866589,data/sot_1750790937.csv,data/fixations_1750790937.csv,data/sot_1750790937.png

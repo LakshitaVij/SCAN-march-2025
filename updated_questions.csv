@@ -1,0 +1,209 @@
+type,question_text,difficulty,discrimination,guessing,theta,options,correct_answer,question_nature,clarified_question
+Adding a list of numbers + adding numbers to be a particular sum,"You have  3  ₹2 coins , 2 ₹1 coins,  1 ₹0.5 coin, ₹0.25 
+Q: Use this money to pay me for a cup of tea that costs ₹10. Please take into consideration that I do not have change.",0.8,-1.5,0.25,-1.0,"(A) ₹2, ₹2, ₹2, ₹1, ₹1, ₹0.5, ₹0.25
+(B) ₹2, ₹2, ₹2, ₹1, ₹0.5
+(C) ₹2, ₹2, ₹2, ₹1, ₹1, ₹0.5 
+(D) ₹2, ₹2, ₹2, ₹0.5","(C) ₹2, ₹2, ₹2, ₹1, ₹1, ₹0.5 ",informal,"You have 3 ₹2 coins , 2 ₹1 coins, 1 ₹0.5 coin, ₹0.25 Use this money to pay me for a cup of tea that costs ₹10. Please take into consideration that I do not have change."
+,"Pack 1: ₹5 (two), ₹2 (three), ₹1 (four), ₹0.50 (five).
+Q: Find the total value of the pack.",0.8,-1.5,0.25,-1.0,"(A) ₹22.50 
+(B) ₹24
+(C) ₹21.50
+(D) ₹20",(A) ₹22.50 ,informal,"A pack contains: ₹5 (two), ₹2 (three), ₹1 (four), ₹0.50 (five). Find the total value of the pack."
+,"₹5 (one), ₹2 (two), ₹1 (one).
+Q: Use this money to pay me for a sandwich that costs ₹8.",0.8,-1.5,0.25,-1.0,"(A) ₹5, ₹2, ₹1
+(B) ₹5, ₹2
+(C) ₹2, ₹2, ₹2, ₹2
+(D) ₹5, ₹1, ₹1
+","(A) ₹5, ₹2, ₹1 ",informal,"₹5 (one), ₹2 (two), ₹1 (one). Use this money to pay me for a sandwich that costs ₹8."
+,"Pack 2: ₹10 (one), ₹2 (two), ₹1 (three), ₹0.25 (four).
+Q: What is the total value of the pack?",0.8,-1.5,0.25,-1.0,"(A) ₹17 
+(B) ₹19.25
+(C) ₹18 
+(D) ₹18.50",(C) ₹18 ,informal,"A pack contains: ₹10 (one), ₹2 (two), ₹1 (three), ₹0.25 (four). What is the total value of the pack?"
+,"Pack 3: ₹10 (one), ₹5 (two), ₹2 (three), ₹1 (one), ₹0.50 (one).
+Q: Use this money to pay me for a meal that costs ₹15.50.",1.2,0.0,0.25,0.0,"(A) ₹5, ₹5, ₹5
+(B) ₹10, ₹2, ₹2, ₹1, ₹0.50
+(C) ₹10, ₹5
+(D) ₹10, ₹5, ₹0.50 ","(D) ₹10, ₹5, ₹0.50 ",informal,"A pack contains: ₹10 (one), ₹5 (two), ₹2 (three), ₹1 (one), ₹0.50 (one). Use this money to pay me for a meal that costs ₹15.50."
+,"""Pack 4: ₹50 (one), ₹20 (two), ₹10 (five), ₹5 (three), ₹2 (four), ₹1 (six).
+Q: Find the total value of the pack.""",1.2,0.0,0.25,0.0,"(A) ₹170
+(B) ₹169 
+(C) ₹165
+(D) ₹175",(B) ₹169 ,informal,"""Pack 4: ₹50 (one), ₹20 (two), ₹10 (five), ₹5 (three), ₹2 (four), ₹1 (six). Find the total value of the pack."""
+,"Pack 5: ₹20 (one), ₹10 (two), ₹5 (three), ₹2 (one), ₹1 (one).
+Q: Use this money to pay me for a shirt that costs ₹35.",1.6,1.5,0.25,1.0,"(A) ₹20, ₹10, ₹2, ₹2, ₹1
+(B) ₹10, ₹10, ₹10, ₹5
+(C) ₹20, ₹10, ₹5 
+(D) ₹20, ₹5, ₹5, ₹5
+","(C) ₹20, ₹10, ₹5",informal,"A pack contains: ₹20 (one), ₹10 (two), ₹5 (three), ₹2 (one), ₹1 (one). Use this money to pay me for a shirt that costs ₹35."
+,"Pack 5: ₹100 (one), ₹50 (two), ₹20 (three), ₹10 (four), ₹5 (five), ₹2 (six), ₹1 (seven).
+Q: What is the total value of the pack?",1.6,1.5,0.25,1.0,"(A) ₹344 
+(B) ₹350
+(C) ₹340
+(D) ₹345","(A) ₹344 
+",informal,"A pack contains: ₹100 (one), ₹50 (two), ₹20 (three), ₹10 (four), ₹5 (five), ₹2 (six), ₹1 (seven). What is the total value of the pack?"
+,"Pack 6: ₹50 (one), ₹20 (two), ₹10 (one), ₹5 (two), ₹2 (one).
+Q: Use this money to pay me for a ticket that costs ₹60.",1.6,1.5,0.25,1.0,"(A) ₹20, ₹20, ₹20
+(B) ₹50, ₹5, ₹5
+(C) ₹50, ₹5, ₹2, ₹2, ₹1
+(D) ₹50, ₹10 ","(D) ₹50, ₹10 ",informal,"A pack contains: ₹50 (one), ₹20 (two), ₹10 (one), ₹5 (two), ₹2 (one). Use this money to pay me for a ticket that costs ₹60."
+,"Pack 6: ₹200 (one), ₹100 (two), ₹50 (three), ₹20 (four), ₹10 (five), ₹5 (six), ₹2 (seven), ₹1 (eight).
+Q: Calculate the total value of the pack.",1.6,1.5,0.25,1.0,"(A) ₹732 
+(B) ₹740
+(C) ₹720
+(D) ₹725",(A) ₹732 ,informal,"A pack contains: ₹200 (one), ₹100 (two), ₹50 (three), ₹20 (four), ₹10 (five), ₹5 (six), ₹2 (seven), ₹1 (eight). Calculate the total value of the pack."
+,,,,,,,,formal,nan
+Percentages,"A shirt costs ₹1,000, and it is on a 10% discount. How much is the discount amount?",0.8,-1.5,0.25,-1.0,"(A) ₹90
+(B) ₹100 
+(C) ₹110
+(D) ₹120",(B) ₹100 ,informal,"A shirt costs ₹1,000, and it is on a 10% discount. How much is the discount amount?"
+,What is 20% of 150?,0.8,-1.5,0.25,-1.0,"(A) 20
+(B) 25
+(C) 30 
+(D) 35",(C) 30 ,formal,What is 20% of 150?
+,"If a restaurant bill is ₹2,000, and the tax is 5%, what is the total bill amount including tax?",0.8,-1.5,0.25,-1.0,"(A) ₹2,050 
+(B) ₹2,100
+(C) ₹2,200
+(D) ₹2,250","(A) ₹2,050 ",informal,"If a restaurant bill is ₹2,000, and the tax is 5%, what is the total bill amount including tax?"
+,40% of a number is 80. What is the number?,0.8,-1.5,0.25,-1.0,"(A) 180
+(B) 150
+(C) 200 
+(D) 220
+",(C) 200 ,formal,40% of a number is 80. What is the number?
+,"Pooja's monthly salary is ₹50,000. Her company gives her a 15% raise. What will her new monthly salary be?",1.2,0.0,0.25,0.0,"(A) ₹55,000
+(B) ₹57,500 
+(C) ₹60,000
+(D) ₹62,500","(B) ₹57,500 ",informal,"Pooja's monthly salary is ₹50,000. Her company gives her a 15% raise. What will her new monthly salary be?"
+,A value increases from 200 to 260. What is the percentage increase?,1.2,0.0,0.25,0.0,"(A) 25% 
+(B) 30%
+(C) 20%
+(D) 35%",(A) 25% ,formal,A value increases from 200 to 260. What is the percentage increase?
+,"Ramesh aims to save ₹20,000 this month. So far, he has saved ₹15,000. What percentage of his goal has he achieved?",1.2,0.0,0.25,0.0,"(A) 65%
+(B) 70%
+(C) 75% 
+(D) 80%
+",(C) 75%,informal,"Ramesh aims to save ₹20,000 this month. So far, he has saved ₹15,000. What percentage of his goal has he achieved?"
+,If 75 is what percent of 300?,1.2,0.0,0.25,0.0,"(A) 25% 
+(B) 30%
+(C) 20%
+(D) 15%",(A) 25% ,formal,If 75 is what percent of 300?
+,"A shopkeeper buys a product for ₹1,200 and sells it for ₹1,500. What is the profit percentage?",1.6,1.5,0.25,1.0,"(A) 25% 
+(B) 20%
+(C) 30%
+(D) 35%",(A) 25% ,informal,"A shopkeeper buys a product for ₹1,200 and sells it for ₹1,500. What is the profit percentage?"
+,A number increases by 25% and then decreases by 20%. What is the net percentage change?,1.6,1.5,0.25,1.0,"(A) 0%
+(B) 5% decrease 
+(C) 10% increase
+(D) 5% increase",(B) 5% decrease ,formal,A number increases by 25% and then decreases by 20%. What is the net percentage change?
+,"The price of a product increases by 20% this year and by another 10% next year. If the original price was ₹1,000, what is the price after two years?",1.6,1.5,0.25,1.0,"(A) ₹1,200
+(B) ₹1,320 
+(C) ₹1,300
+(D) ₹1,400
+","(B) ₹1,320 ",informal,"The price of a product increases by 20% this year and by another 10% next year. If the original price was ₹1,000, what is the price after two years?"
+,"After reducing a number by 15%, the result is 170. What was the original number?",1.6,1.5,0.25,1.0,"(A) 190
+(B) 200 
+(C) 220
+(D) 210",(B) 200 ,formal,"After reducing a number by 15%, the result is 170. What was the original number?"
+,,,,,,,,formal,nan
+Number Sequencing,"You save ₹500 every month for your grandchild. How much will you have saved in 6 months?         Sequence: 500,1000,1500,…",0.8,-1.5,0.25,-1.0,"(A) ₹3,000 
+(B) ₹3,500
+(C) ₹2,500
+(D) ₹4,000","(A) ₹3,000 ",informal,"You save ₹500 every month for your grandchild. How much will you have saved in 6 months? Sequence: 500,1000,1500,…"
+,"The sequence is 2,4,6,8,…. What is the 6th term in this sequence?",0.8,-1.5,0.25,-1.0,"(A) 12 
+(B) 10
+(C) 14
+(D) 16",(A) 12 ,formal,"The sequence is 2,4,6,8,…. What is the 6th term in this sequence?"
+,"Your grocery bill increases by ₹50 every month. If it was ₹1000 in January, how much will it be in March? Sequence: 
+1000,1050,1100,…",0.8,-1.5,0.25,-1.0,"(A) ₹1,100
+(B) ₹1,200 
+(C) ₹1,150
+(D) ₹1,300
+","(B) ₹1,200 ",informal,"Your grocery bill increases by ₹50 every month. If it was ₹1000 in January, how much will it be in March? Sequence: 1000,1050,1100,…"
+,"The sequence is 3,6,12,24,…. What is the 5th term?",0.8,-1.5,0.25,-1.0,"(A) 36
+(B) 48 
+(C) 60
+(D) 72
+",(B) 48 ,formal,"The sequence is 3,6,12,24,…. What is the 5th term?"
+,"A product's price increases by ₹5 every year. If it starts at ₹50, what will its price be after 3 years?",1.2,0.0,0.25,0.0,"(A) ₹55
+(B) ₹60 
+(C) ₹65
+(D) ₹70",(B) ₹60 ,informal,"A product's price increases by ₹5 every year. If it starts at ₹50, what will its price be after 3 years?"
+,"The sequence is 5,10,15,20,…. What is the sum of the first 4 terms?",1.2,0.0,0.25,0.0,"(A) 40 
+(B) 45
+(C) 50
+(D) 35",(A) 40 ,formal,"The sequence is 5,10,15,20,…. What is the sum of the first 4 terms?"
+,You pay back a loan at the rate of ₹200 per month. How much of the loan will you repay in 6 months?,1.2,0.0,0.25,0.0,"(A) ₹1,200 
+(B) ₹1,500
+(C) ₹1,800
+(D) ₹1,000","(A) ₹1,200 ",informal,You pay back a loan at the rate of ₹200 per month. How much of the loan will you repay in 6 months?
+,"The sequence is 2,4,8,16,…. What is the 6th term?",1.2,0.0,0.25,0.0,"(A) 32
+(B) 64 
+(C) 48
+(D) 128",(B) 64 ,formal,"The sequence is 2,4,8,16,…. What is the 6th term?"
+,"You are paying ₹1,500 every month towards a car loan. After 8 months, how much have you paid in total?",1.6,1.5,0.25,1.0,"(A) ₹10,000
+(B) ₹12,000
+(C) ₹15,000
+(D) ₹12,000 ","(D) ₹12,000 ",informal,"You are paying ₹1,500 every month towards a car loan. After 8 months, how much have you paid in total?"
+,"In the sequence 2,5,10,17,_,37, what is the missing term?",1.6,1.5,0.25,1.0,"(A) 21
+(B) 26 
+(C) 30
+(D) 29
+",(B) 26 ,formal,"In the sequence 2,5,10,17,_,37, what is the missing term?"
+,"You invest ₹500 every month in a plan. After 5 months, how much total money have you invested?",1.6,1.5,0.25,1.0,"(A) ₹2,000
+(B) ₹2,500 
+(C) ₹3,000
+(D) ₹2,200","(B) ₹2,500 ",informal,"You invest ₹500 every month in a plan. After 5 months, how much total money have you invested?"
+,"In the sequence 1,4,9,16,_,36, what is the missing term?",1.6,1.5,0.25,1.0,"(A) 20
+(B) 25 
+(C) 30
+(D) 28",(B) 25 ,formal,"In the sequence 1,4,9,16,_,36, what is the missing term?"
+,,,,,,,,formal,nan
+Multiplication,"A pack of pencils costs ₹12. If you buy 5 packs, how much will you spend?",0.8,-1.5,0.25,-1.0,"(A) ₹50
+(B) ₹60 
+(C) ₹55
+(D) ₹65",(B) ₹60 ,informal,"A pack of pencils costs ₹12. If you buy 5 packs, how much will you spend?"
+,Compute 7×8.,0.8,-1.5,0.25,-1.0,"(A) 48
+(B) 54
+(C) 56 
+(D) 63",(C) 56 ,formal,Compute 7×8.
+,"A theater has 8 rows, and each row has 12 seats. How many tickets can the theater sell if all seats are full?",0.8,-1.5,0.25,-1.0,"(A) 96 
+(B) 88
+(C) 112
+(D) 104",(A) 96,formal,"A theater has 8 rows, and each row has 12 seats. How many tickets can the theater sell if all seats are full?"
+,Evaluate 45×10.,0.8,-1.5,0.25,-1.0,"(A) 400
+(B) 450 
+(C) 500
+(D) 350",(B) 450 ,formal,Evaluate 45×10.
+,"You spend ₹1,200 per month on groceries. How much will you spend in a year?",1.2,0.0,0.25,0.0,"(A) ₹12,000
+(B) ₹13,200 
+(C) ₹14,400
+(D) ₹15,000","(B) ₹13,200 ",informal,"You spend ₹1,200 per month on groceries. How much will you spend in a year?"
+,Calculate 234×12.,1.2,0.0,0.25,0.0,"(A) 2,708
+(B) 2,808 
+(C) 2,600
+(D) 3,000","(B) 2,808 ",formal,Calculate 234×12.
+,"A person works 8 hours a day, 5 days a week. How many hours does the person work in 4 weeks?",1.2,0.0,0.25,0.0,"(A) 150
+(B) 160 
+(C) 170
+(D) 180",(B) 160 ,formal,"A person works 8 hours a day, 5 days a week. How many hours does the person work in 4 weeks?"
+,Compute 3.5×4.2.,1.2,0.0,0.25,0.0,"(A) 14.7 
+(B) 15.0
+(C) 16.8
+(D) 13.5",(A) 14.7 ,formal,Compute 3.5×4.2.
+,"A company orders 250 chairs for ₹1,500 each. What is the total cost of the order?",1.6,1.5,0.25,1.0,"(A) ₹3,75,000 
+(B) ₹3,50,000
+(C) ₹4,00,000
+(D) ₹3,25,000
+","(A) ₹3,75,000 ",informal,"A company orders 250 chairs for ₹1,500 each. What is the total cost of the order?"
+,Calculate 99×4.,1.6,1.5,0.25,1.0,"(A) 396 
+(B) 386
+(C) 406
+(D) 416",(A) 396 ,formal,Calculate 99×4.
+,"A farmer plants 15 trees per acre on 18 acres. If each tree produces 120 fruits in a year, how many fruits does the farmer harvest?",1.6,1.5,0.25,1.0,"(A) 28,800 
+(B) 26,000
+(C) 30,000
+(D) 24,500","(A) 28,800 ",formal,"A farmer plants 15 trees per acre on 18 acres. If each tree produces 120 fruits in a year, how many fruits does the farmer harvest?"
+,Compute 36×5.,1.6,1.5,0.25,1.0,"(A) 160
+(B) 180 
+(C) 150
+(D) 200",(B) 180 ,formal,Compute 36×5.

@@ -1,0 +1,2 @@
+Timestamp,PitchMean(Hz),PitchStd(Hz),Duration(sec),WordCount,SpeechRate(WPM),PauseCount,ComprehensionAcc(%),Transcription
+2025-06-16 16:17:35,219.56536088194426,47.281641830827745,4.992,11,132.21153846153845,3,100.0,once upon a time a curious cat bonded into a forest

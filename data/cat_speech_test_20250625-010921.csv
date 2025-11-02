@@ -1,0 +1,2 @@
+Timestamp,PitchMean(Hz),PitchStd(Hz),Duration(sec),WordCount,SpeechRate(WPM),PauseCount,ComprehensionAcc(%),Transcription
+2025-06-25 01:09:21,204.32509016396767,32.972930419093544,6.4,9,84.375,3,66.66666666666666,once upon a time a curious cat 102 of

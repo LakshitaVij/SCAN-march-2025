@@ -1,0 +1,2 @@
+Timestamp,PitchMean(Hz),PitchStd(Hz),Duration(sec),WordCount,SpeechRate(WPM),PauseCount,ComprehensionAcc(%),Transcription
+2025-06-23 12:41:41,188.7175048835723,35.26103147294697,6.144,4,39.0625,2,100.0,once upon a time

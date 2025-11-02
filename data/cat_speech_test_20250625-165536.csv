@@ -1,0 +1,2 @@
+Timestamp,PitchMean(Hz),PitchStd(Hz),Duration(sec),WordCount,SpeechRate(WPM),PauseCount,ComprehensionAcc(%),Transcription
+2025-06-25 16:55:36,190.76567778785687,63.39946241790354,5.376,8,89.28571428571428,3,66.66666666666666,once upon a time there was a curious

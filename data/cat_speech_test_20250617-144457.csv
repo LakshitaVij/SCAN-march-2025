@@ -1,0 +1,2 @@
+Timestamp,PitchMean(Hz),PitchStd(Hz),Duration(sec),WordCount,SpeechRate(WPM),PauseCount,ComprehensionAcc(%),Transcription
+2025-06-17 14:44:57,189.64252961817624,31.6569952823451,5.76,0,0.0,2,33.33333333333333,

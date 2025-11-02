@@ -1,0 +1,2 @@
+Timestamp,PitchMean(Hz),PitchStd(Hz),Duration(sec),WordCount,SpeechRate(WPM),PauseCount,ComprehensionAcc(%),Transcription
+2025-07-21 03:50:59,187.02326065942657,78.5486649364358,7.936,10,75.60483870967741,6,100.0,once upon a time a curious cat wandering for forest

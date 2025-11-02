@@ -1,0 +1,2 @@
+Timestamp,PitchMean(Hz),PitchStd(Hz),Duration(sec),WordCount,SpeechRate(WPM),PauseCount,ComprehensionAcc(%),Transcription
+2025-06-17 12:00:44,119.05146838458356,55.12974156002571,15.808,4,15.182186234817813,19,66.66666666666666,tune channel 2018 films

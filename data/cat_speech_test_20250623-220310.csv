@@ -1,0 +1,2 @@
+Timestamp,PitchMean(Hz),PitchStd(Hz),Duration(sec),WordCount,SpeechRate(WPM),PauseCount,ComprehensionAcc(%),Transcription
+2025-06-23 22:03:10,241.19099438979484,52.09918067032183,6.848,5,43.808411214953274,2,100.0,aise nahin hota na baat

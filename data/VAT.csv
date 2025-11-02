@@ -1,0 +1,8 @@
+SessionID,Trial,Correct,ResponseTime,Category,ErrorType,Confidence
+1753054419,1,True,1.1703729629516602,Objects,Correct,1.0
+1753054419,1,False,1.1083860397338867,Landmarks,Semantic Error,1.0
+1753054419,2,True,2.723655939102173,Landmarks,Correct,0.75
+1753054419,1,True,1.0585432052612305,Objects,Correct,1.0
+1753054419,1,True,1.4610910415649414,Animals,Correct,1.0
+1753054419,1,True,1.205615758895874,Objects,Correct,1.0
+1753054419,1,True,0.8547289371490479,Objects,Correct,1.0

@@ -1,0 +1,2 @@
+Timestamp,PitchMean(Hz),PitchStd(Hz),Duration(sec),WordCount,SpeechRate(WPM),PauseCount,ComprehensionAcc(%),Transcription
+2025-06-17 14:22:57,193.43351047116946,40.80024417429969,6.912,17,147.56944444444446,2,100.0,once upon a time a curious cat wanted into a forest with tall trees and hidden water

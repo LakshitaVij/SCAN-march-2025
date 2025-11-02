@@ -1,0 +1,10 @@
+stage,target_hit,target_number,gaze_fixation_duration,fixation_proportion,avg_velocity_m_per_s
+slow target phase,no,1,0.000,0.0%,0.497
+slow target phase,no,2,0.000,0.0%,1.038
+slow target phase,no,3,0.000,0.0%,1.195
+slow target phase,yes,4,0.400,13.3%,0.842
+slow target phase,yes,5,1.567,52.2%,1.760
+slow target phase,yes,6,0.033,1.1%,1.562
+slow target phase,yes,7,0.667,22.2%,0.625
+slow target phase,no,8,0.000,0.0%,0.000
+slow target phase,yes,9,3.000,100.0%,0.000

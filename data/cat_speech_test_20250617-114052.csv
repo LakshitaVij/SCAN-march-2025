@@ -1,0 +1,2 @@
+Timestamp,PitchMean(Hz),PitchStd(Hz),Duration(sec),WordCount,SpeechRate(WPM),PauseCount,ComprehensionAcc(%),Transcription
+2025-06-17 11:40:52,242.50576153475782,52.31774674827596,24.768,2,4.844961240310077,12,33.33333333333333,nearest forest
