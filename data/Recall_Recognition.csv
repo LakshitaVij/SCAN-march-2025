@@ -139,3 +139,13 @@ SessionID,Item,Category,RecallType,Correct,IncorrectClicks,ResponseTime,Timestam
 20250625-170520,lotus,Objects,FreeRecall,0,1,2.999,2025-06-25 17:17:56
 20250625-170520,birds,Animals,FreeRecall,1,0,2.166,2025-06-25 17:18:01
 20250625-170520,grapes,Fruits,FreeRecall,1,0,4.17,2025-06-25 17:18:07
+20260109-154956,apple,Fruits,FreeRecall,1,0,10.916,2026-01-09 16:08:44
+20260109-154956,blueberry,Fruits,CuedRecall,1,0,19.879,2026-01-09 16:09:06
+20260109-154956,lotus,Objects,FreeRecall,0,1,1.868,2026-01-09 16:09:11
+20260109-154956,birds,Animals,FreeRecall,1,0,0.384,2026-01-09 16:09:14
+20260109-154956,grapes,Fruits,FreeRecall,1,0,0.859,2026-01-09 16:09:18
+20260209-002704,apple,Fruits,FreeRecall,1,0,4.104,2026-02-09 00:38:37
+20260209-002704,blueberry,Fruits,FreeRecall,0,1,1.128,2026-02-09 00:38:41
+20260209-002704,lotus,Objects,FreeRecall,0,1,1.086,2026-02-09 00:38:45
+20260209-002704,birds,Animals,FreeRecall,1,0,1.051,2026-02-09 00:38:49
+20260209-002704,grapes,Fruits,FreeRecall,1,0,2.332,2026-02-09 00:38:54

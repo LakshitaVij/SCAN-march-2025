@@ -5,6 +5,7 @@ import random
 import string
 import sys
 import pickle
+import inspect
 from datetime import datetime
 
 # --- Third-party ---
@@ -122,10 +123,7 @@ def upload_to_drive(file_path):
             pickle.dump(creds, token)
 
     service = build('drive', 'v3', credentials=creds)
-    file_metadata = {
-        'name': os.path.basename(file_path),
-        'parents': [FOLDER_ID]
-    }
+    file_metadata = {'name': os.path.basename(file_path), 'parents': [FOLDER_ID]}
     media = MediaFileUpload(file_path, mimetype='text/csv')
     file = service.files().create(body=file_metadata, media_body=media, fields='id').execute()
     print(f"✅ Uploaded to Google Drive with file ID: {file['id']}")
@@ -143,7 +141,6 @@ from Temple_intro import show_temple_scene
 from Temple_Entry import show_temple_entry_scene
 from VATi import VAT_main
 from Number_Sequence import Memory_game_main
-from Garden_Intro import garden_entry_scene
 from Recall_Recognition import recall_recog_main
 from ftpp import run_ftp
 from motorsac import main as motorsac_main
@@ -152,7 +149,6 @@ from glabella import main as glabella_main
 from PRT import main as prt_main
 from para import run_app
 from ftbb import FTB_main
-from facialrecognitionneuroscan import run_facial_tracking
 from Thankyou import show_thank_you_scene
 from finaleyetrack import run_butterfly_gaze_session
 from ataxia import ataxia
@@ -161,9 +157,24 @@ from clock import clockdrawingtest
 from fsr import fsrtest
 from resttremor import resttremortest
 from spiral import spiraltest
-from markingstars import markingstars_test
-from spellback import run_spell_backwards_game
-from stroop import run_stroop
+
+# ============================================================
+#                PYGAME SAFETY GUARDS (CRITICAL)
+# ============================================================
+
+# Some modules may call pygame.quit() / pygame.display.quit() which kills the shared window.
+# We turn these into safe no-ops (and log) during the pipeline.
+_REAL_PYGAME_QUIT = pygame.quit
+_REAL_DISPLAY_QUIT = pygame.display.quit
+
+def _guarded_pygame_quit():
+    print("⚠️ A module called pygame.quit(); ignored to preserve pipeline window.")
+
+def _guarded_display_quit():
+    print("⚠️ A module called pygame.display.quit(); ignored to preserve pipeline window.")
+
+pygame.quit = _guarded_pygame_quit
+pygame.display.quit = _guarded_display_quit
 
 # ============================================================
 #                UNIFIED PYGAME WINDOW UTILITIES
@@ -175,12 +186,12 @@ def init_pygame_once():
         pygame.init()
     if not pygame.display.get_init():
         pygame.display.init()
-    # Initialize mixer only once to avoid macOS audio driver churn
+
+    # Mixer: try once, continue if it fails (macOS can be finicky).
     try:
         if not pygame.mixer.get_init():
             pygame.mixer.init()
     except Exception:
-        # On some macs/headless, audio init may fail; continue without mixer.
         pass
 
     screen = pygame.display.get_surface()
@@ -201,18 +212,16 @@ def _pump_events():
     """Keep window responsive between modules (important on macOS)."""
     if not pygame.get_init() or not pygame.display.get_init():
         return
-    for _ in range(2):
-        for _evt in pygame.event.get():
-            # ignore quit during automated pipeline
-            pass
+    # Drain queue lightly
+    for _evt in pygame.event.get():
+        # Ignore quit during automated pipeline
+        pass
 
 def draw_title_card(title: str):
     screen = ensure_surface()
-    try:
-        font = pygame.font.SysFont(None, 56)
-    except Exception:
+    if not pygame.font.get_init():
         pygame.font.init()
-        font = pygame.font.SysFont(None, 56)
+    font = pygame.font.SysFont(None, 56)
     screen.fill((0, 0, 0))
     text = font.render(title, True, (240, 240, 240))
     rect = text.get_rect(center=(SCREEN_WIDTH // 2, SCREEN_HEIGHT // 2))
@@ -220,7 +229,7 @@ def draw_title_card(title: str):
     pygame.display.flip()
 
 def crossfade_to(next_title: str, duration_ms=500):
-    """Simple crossfade into a title card (no heavy pre-rendering)."""
+    """Simple crossfade into a title card."""
     screen = ensure_surface()
     last = screen.copy()
     draw_title_card(next_title)
@@ -245,33 +254,80 @@ def fade_out():
         return
     fade = pygame.Surface((SCREEN_WIDTH, SCREEN_HEIGHT))
     fade.fill((0, 0, 0))
-    for alpha in range(0, 255, 15):
+    for alpha in range(0, 255, 20):
         _pump_events()
         fade.set_alpha(alpha)
         screen.blit(fade, (0, 0))
         pygame.display.update()
-        pygame.time.delay(30)
+        pygame.time.delay(20)
+
+# ============================================================
+#                 SMART CALLER (AUTO-PASS ARGS)
+# ============================================================
+
+def _call_with_supported_args(func, screen, session_time_str):
+    """
+    Call func() but automatically pass:
+      - screen if it accepts 'screen' (positional or keyword)
+      - session_time/session_time_str if it accepts those names
+    """
+    sig = None
+    try:
+        sig = inspect.signature(func)
+    except Exception:
+        # Some callables might not support signature inspection; just call directly.
+        return func()
+
+    params = sig.parameters
+    kwargs = {}
+
+    # Common patterns in your project
+    if "screen" in params:
+        kwargs["screen"] = screen
+
+    # Some modules want session_time or session_time_str
+    if "session_time" in params:
+        kwargs["session_time"] = session_time_str
+    if "session_time_str" in params:
+        kwargs["session_time_str"] = session_time_str
+
+    # If it accepts **kwargs, we're safe to pass what we have
+    has_varkw = any(p.kind == inspect.Parameter.VAR_KEYWORD for p in params.values())
+
+    if not has_varkw:
+        # Filter kwargs to only what it supports
+        kwargs = {k: v for k, v in kwargs.items() if k in params}
+
+    return func(**kwargs) if kwargs else func()
 
 # ============================================================
 #                       TEST RUNNER
 # ============================================================
 
-def run_test(label, func):
+def run_test(label, func, session_time_str):
     """Run a single module safely inside the unified window."""
     try:
-        ensure_surface()
+        screen = ensure_surface()
         _pump_events()
-        data = func() or {}
+
+        data = _call_with_supported_args(func, screen, session_time_str) or {}
+
         if not isinstance(data, dict):
             print(f"⚠️ {label} returned non-dict (got {type(data)}); skipping")
             return {}
+
         print(f"✅ {label} succeeded")
         return data
+
+    except SystemExit as e:
+        # If a module does sys.exit(), don’t kill the whole pipeline
+        print(f"❌ {label} triggered SystemExit ({e}); continuing pipeline")
+        return {}
     except Exception as e:
         print(f"❌ {label} failed: {e}")
         return {}
     finally:
-        # If the module closed the display, bring it back so the next test won't crash
+        # If module damaged the display, restore it
         if (not pygame.get_init()) or (not pygame.display.get_init()) or (pygame.display.get_surface() is None):
             try:
                 init_pygame_once()
@@ -286,7 +342,6 @@ def run_test(label, func):
 # ============================================================
 
 def main():
-    # One persistent window for the entire run
     init_pygame_once()
 
     # --- Intro + demographics ---
@@ -310,28 +365,38 @@ def main():
         "Timestamp": timestamp
     }
 
+    # NOTE: you no longer need manual lambdas for screen-based modules.
+    # The smart caller will pass screen automatically if it sees 'screen' in the signature.
     tests = [
         # ("clock", clockdrawingtest),
         ("fsr", fsrtest),
         ("resttremor", resttremortest),
         ("spiral", spiraltest),
+
         ("kamal_intro", run_intro),
         ("Village_intro", run_village_intro),
+
+        # These were failing before; now auto-fixed
         ("ITMT", run_ITMT),
         ("Recognition_test", recog_test_main),
+
+        # session_time is still supported (your Math/Recall already use it)
         ("Math Test", lambda: Math_test_main(session_time)),
         ("Temple_intro", show_temple_scene),
         ("Temple_Entry", show_temple_entry_scene),
+
         ("Number Sequence", Memory_game_main),
         ("ftbb", FTB_main),
         ("Recall Recognition", lambda: recall_recog_main(session_time)),
         ("ftpp", run_ftp),
         ("para", run_app),
         ("VATi", VAT_main),
+
         ("Motorsac", motorsac_main),
         ("Thumb Index", thumb_index_main),
         ("Glabella", glabella_main),
         ("PRT", prt_main),
+
         ("finaleyetrack", run_butterfly_gaze_session),
         ("ataxia", ataxia),
         ("rombergtest", rombergtest),
@@ -339,10 +404,9 @@ def main():
     ]
 
     for label, fn in tests:
-        # Crossfade into each module (clean transitions)
-        crossfade_to(f"Starting: {label}", duration_ms=500)
+        crossfade_to(f"Starting: {label}", duration_ms=450)
         _pump_events()
-        results = run_test(label, fn)
+        results = run_test(label, fn, session_time)
         session_results.update(results)
         _pump_events()
 
@@ -355,6 +419,9 @@ def main():
     except Exception as e:
         print(f"❌ Upload to Google Drive failed: {e}")
 
+    # Restore real quit functions at the very end, then quit cleanly
+    pygame.quit = _REAL_PYGAME_QUIT
+    pygame.display.quit = _REAL_DISPLAY_QUIT
     pygame.quit()
 
 if __name__ == "__main__":

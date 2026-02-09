@@ -99,3 +99,11 @@ Round,Fruit,ClueLevelSuccess,Correct,ResponseTime,IncorrectClicks,CluesUsed,Time
 2,blueberry,1,True,1.796,0,0,False,2025-11-02 10:55:40
 3,apple,1,True,7.339,0,0,False,2025-11-02 10:55:49
 4,banana,1,True,1.13,0,0,False,2025-11-02 10:55:52
+1,banana,1,True,28.835,0,0,False,2026-01-09 15:56:31
+2,blueberry,1,True,2.341,0,0,False,2026-01-09 15:56:35
+3,grapes,1,True,2.378,0,0,False,2026-01-09 15:56:38
+4,apple,1,True,1.87,0,0,False,2026-01-09 15:56:40
+1,grapes,1,True,7.892,0,0,False,2026-02-09 00:28:58
+2,blueberry,1,True,2.242,0,0,False,2026-02-09 00:29:01
+3,banana,1,True,8.25,0,0,False,2026-02-09 00:29:10
+4,apple,1,True,1.464,0,0,False,2026-02-09 00:29:12

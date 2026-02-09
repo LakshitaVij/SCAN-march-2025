@@ -5,16 +5,10 @@ import random
 import string
 import pygame
 import sys
-import pickle
 from revive import PygameLifeSupport
-life = PygameLifeSupport(1366, 768)
-
 from datetime import datetime
-from google.auth.transport.requests import Request
-from google_auth_oauthlib.flow import InstalledAppFlow
-from googleapiclient.discovery import build
-from googleapiclient.http import MediaFileUpload
-from google.oauth2.credentials import Credentials
+
+life = PygameLifeSupport(1366, 768)
 
 # === Set constants ===
 DATA_DIR = "data"
@@ -22,34 +16,15 @@ os.makedirs(DATA_DIR, exist_ok=True)
 session_time = datetime.now().strftime("%Y%m%d-%H%M%S")
 master_file = os.path.join(DATA_DIR, f"master_results_{session_time}.csv")
 
-# Google Drive folder ID
-FOLDER_ID = '1MPb-BVC-a5oDztEgykSWMwulE0vXy9Bb'
-SCOPES = ['https://www.googleapis.com/auth/drive.file']
-
-# Define full column list
+# === CSV columns ===
 master_columns = [
     "ParticipantID", "Timestamp",
-    
-    'eye_total_points',
-    'avg_fixation_duration',
-    'avg_saccadic_velocity',
 
     "Glabella-Blinks",
 
     "ITMT-Total duration",
     "ITMT-Avg inter-step timing",
     "ITMT-Accuracy(%)",
-    
-    "Facial - Avg mask probability",
-    "Facial - Avg lip distance",
-    "Facial - Avg left eyebrow X",
-    "Facial - Avg right eyebrow X",
-
-    "Clock-Similarity Index",
-    "Clock-Avg Pressure",
-
-    "Spiral-Similarity Index",
-    "Spiral-Avg Pressure",  
 
     "FTB-Time taken",
     "FTB-Accuracy(%) increment",
@@ -75,13 +50,9 @@ master_columns = [
     "Paragraph Analysis-Grouping Score",
     "Paragraph Analysis-Categorisation of pairs (%)",
 
-    "HandTremor - Avg Thumb-Index Distance",
-    "HandTremor - Avg X-Amplitude",
-    "HandTremor - Avg Y-Amplitude",
-
     "VAT-average correct",
     "VAT-average response time",
-    
+
     "Recognition - Avg Accuracy (%)",
     "Recognition - Avg Response Time (s)",
 
@@ -93,61 +64,30 @@ master_columns = [
     "FTP - average response time",
     "FTP - average confidence rating",
     "FTP - average recognition stage",
-    
+
     "Motor coordination - Avg reaction time (ms)",
     "Motor coordination - Avg targets hit (%)",
-    "Motor coordination - Avg correct categorisation",
-    "Romberg-# of times they are unstable",
-    
-    "Ataxia-mean distance",
-    "Ataxia-min distance",
-    "Ataxia-shaking",
-
-    "stroop % correct",
-    "spell_backwards: % correct"
+    "Motor coordination - Avg correct categorisation"
 ]
 
-# === Create Master CSV Header ===
+# === Create CSV header ===
 if not os.path.exists(master_file):
     with open(master_file, 'w', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=master_columns, extrasaction='ignore')
         writer.writeheader()
 
-# === ID and timestamp ===
+# === Participant info ===
 participant_id = ''.join(random.choices(string.ascii_uppercase + string.digits, k=8))
 timestamp = time.strftime("%Y-%m-%d %H:%M:%S")
+
 print(f"✔ Master CSV initialized: {master_file}")
 print(f"✔ Participant ID: {participant_id}, Timestamp: {timestamp}")
 
-# === Append a session row to the master CSV ===
+# === Append row ===
 def append_master_row(row_dict):
     with open(master_file, 'a', newline='') as f:
         writer = csv.DictWriter(f, fieldnames=master_columns, extrasaction='ignore')
         writer.writerow(row_dict)
-
-# === Upload to Google Drive ===
-def upload_to_drive(file_path):
-    creds = None
-    if os.path.exists('token.pickle'):
-        with open('token.pickle', 'rb') as token:
-            creds = pickle.load(token)
-    if not creds or not creds.valid:
-        if creds and creds.expired and creds.refresh_token:
-            creds.refresh(Request())
-        else:
-            flow = InstalledAppFlow.from_client_secrets_file('credentials.json', SCOPES)
-            creds = flow.run_local_server(port=0)
-        with open('token.pickle', 'wb') as token:
-            pickle.dump(creds, token)
-
-    service = build('drive', 'v3', credentials=creds)
-    file_metadata = {
-        'name': os.path.basename(file_path),
-        'parents': [FOLDER_ID]
-    }
-    media = MediaFileUpload(file_path, mimetype='text/csv')
-    file = service.files().create(body=file_metadata, media_body=media, fields='id').execute()
-    print(f"✅ Uploaded to Google Drive with file ID: {file['id']}")
 
 # === Imports ===
 from Intro import intro
@@ -162,7 +102,6 @@ from Temple_intro import show_temple_scene
 from Temple_Entry import show_temple_entry_scene
 from VATi import VAT_main
 from Number_Sequence import Memory_game_main
-from Garden_Intro import garden_entry_scene
 from Recall_Recognition import recall_recog_main
 from ftpp import run_ftp
 from motorsac import main as motorsac_main
@@ -171,20 +110,10 @@ from glabella import main as glabella_main
 from PRT import main as prt_main
 from para import run_app
 from ftbb import FTB_main
-from facialrecognitionneuroscan import run_facial_tracking
 from Thankyou import show_thank_you_scene
-from finaleyetrack import run_butterfly_gaze_session
-from ataxia import ataxia
-from rombergtest import rombergtest
-from clock import clockdrawingtest
-from fsr import fsrtest
-from resttremor import resttremortest
-from spiral import spiraltest
-from markingstars import markingstars_test
-from stroop import run_stroop
-from facialrecognitionneuroscan import run_facial_tracking
 
-# === Pygame initialization ===
+
+# === Pygame utils ===
 def init_pygame():
     if not pygame.get_init(): pygame.init()
     if not pygame.display.get_init(): pygame.display.init()
@@ -202,38 +131,21 @@ def fade_out():
             pygame.display.update()
             pygame.time.delay(50)
 
-# === Test runner ===
-def run_test(label, func):
-    try:
-        init_pygame()
-        data = func() or {}
-        if not isinstance(data, dict):
-            print(f"⚠️ {label} returned non-dict (got {type(data)}); skipping")
-            return {}
-        print(f"✅ {label} succeeded")
-        return data
-    except Exception as e:
-        print(f"❌ {label} failed: {e}")
-        return {}
-    finally:
-        fade_out()
-
 # === Main ===
 def main():
     pygame.display.set_caption("NeuroScan360")
 
     try:
-        if intro() == "intro_completed":
-            print("✅ Intro completed")
+        intro()
     except Exception as e:
-        print(f"❌ Intro skipped: {e}")
+        print(f" Intro skipped: {e}")
     fade_out()
 
     try:
         name, age = get_user_name()
-        print(f"✅ User: {name}, Age: {age}")
+        print(f" User: {name}, Age: {age}")
     except Exception as e:
-        print(f"❌ User details skipped: {e}")
+        print(f" User details skipped: {e}")
     fade_out()
 
     session_results = {
@@ -243,12 +155,7 @@ def main():
 
     tests = [
         ("kamal_intro", run_intro),
-        ("resttremor", resttremortest),
-        ("fsr", fsrtest),
-        ("spiral", spiraltest),
-        ("clock", clockdrawingtest),
         ("Village_intro", run_village_intro),
-        ("finaleyetrack", run_butterfly_gaze_session),
         ("ITMT", run_ITMT),
         ("Recognition_test", recog_test_main),
         ("Math Test", lambda: Math_test_main(session_time)),
@@ -264,24 +171,15 @@ def main():
         ("Thumb Index", thumb_index_main),
         ("Glabella", glabella_main),
         ("PRT", prt_main),
-        ("ataxia", ataxia),
-        ("rombergtest", rombergtest),
         ("Thank_you", show_thank_you_scene)
     ]
 
     for test_name, test_fn in tests:
         print(f"\n--- Running {test_name} ---")
-        result = life.protect(test_name, test_fn)
-        print(f"✅ {test_name} completed")
+        life.protect(test_name, test_fn)
 
     append_master_row(session_results)
-    print(f"📑 Session results appended to {master_file}")
-
-    try:
-        print(f"☁️ Uploading {master_file} to Google Drive...")
-        upload_to_drive(master_file)
-    except Exception as e:
-        print(f"❌ Upload to Google Drive failed: {e}")
+    print(f" Results saved locally to {master_file}")
 
     pygame.quit()
 
